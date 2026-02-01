@@ -1,0 +1,469 @@
+[
+  {
+    "sparsity": 0.0,
+    "val_acc": 0.6527203452572274,
+    "test_acc": 0.6417331270086895,
+    "val_loss": 0.8121685442780447,
+    "test_loss": 0.8318962866558147,
+    "finetuned": false
+  },
+  {
+    "target_sparsity": 0.05,
+    "actual_sparsity": 0.04998536299765808,
+    "val_acc": 0.6586612253742393,
+    "test_acc": 0.6495655279133437,
+    "val_acc_pre_ft": 0.6475198179815453,
+    "val_loss": 0.7984781389970145,
+    "test_loss": 0.8177383494893649,
+    "recovery": 0.01114140739269398,
+    "layer_sparsity": {
+      "input_proj": 0.00546875,
+      "attn_qkv": 0.019205729166666668,
+      "attn_out": 0.0107421875,
+      "ffn_up": 0.020263671875,
+      "ffn_down": 0.1181640625,
+      "output": 0.40625
+    },
+    "layer_active": {
+      "input_proj": 1273,
+      "attn_qkv": 3013,
+      "attn_out": 1013,
+      "ffn_up": 4013,
+      "ffn_down": 3612,
+      "output": 57
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.1,
+    "actual_sparsity": 0.09997072599531616,
+    "val_acc": 0.6593293486700735,
+    "test_acc": 0.6503749553624568,
+    "val_acc_pre_ft": 0.661514292421315,
+    "val_loss": 0.7970778920054683,
+    "test_loss": 0.8185047596065136,
+    "recovery": -0.0021849437512414527,
+    "layer_sparsity": {
+      "input_proj": 0.0078125,
+      "attn_qkv": 0.0791015625,
+      "attn_out": 0.03125,
+      "ffn_up": 0.03857421875,
+      "ffn_down": 0.210205078125,
+      "output": 0.6458333333333334
+    },
+    "layer_active": {
+      "input_proj": 1270,
+      "attn_qkv": 2829,
+      "attn_out": 992,
+      "ffn_up": 3938,
+      "ffn_down": 3235,
+      "output": 34
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.15000000000000002,
+    "actual_sparsity": 0.14995608899297425,
+    "val_acc": 0.6625616208310009,
+    "test_acc": 0.6506606356386144,
+    "val_acc_pre_ft": 0.6560248469636505,
+    "val_loss": 0.7947800758880388,
+    "test_loss": 0.8178790165606517,
+    "recovery": 0.0065367738673504094,
+    "layer_sparsity": {
+      "input_proj": 0.02421875,
+      "attn_qkv": 0.11458333333333333,
+      "attn_out": 0.0927734375,
+      "ffn_up": 0.070556640625,
+      "ffn_down": 0.29638671875,
+      "output": 0.7083333333333334
+    },
+    "layer_active": {
+      "input_proj": 1249,
+      "attn_qkv": 2720,
+      "attn_out": 929,
+      "ffn_up": 3807,
+      "ffn_down": 2882,
+      "output": 28
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.2,
+    "actual_sparsity": 0.19994145199063232,
+    "val_acc": 0.6641506708319038,
+    "test_acc": 0.6505296988453756,
+    "val_acc_pre_ft": 0.6594376929883169,
+    "val_loss": 0.7935108627459583,
+    "test_loss": 0.8138078731548898,
+    "recovery": 0.00471297784358693,
+    "layer_sparsity": {
+      "input_proj": 0.03828125,
+      "attn_qkv": 0.169921875,
+      "attn_out": 0.138671875,
+      "ffn_up": 0.105224609375,
+      "ffn_down": 0.3701171875,
+      "output": 0.75
+    },
+    "layer_active": {
+      "input_proj": 1231,
+      "attn_qkv": 2550,
+      "attn_out": 882,
+      "ffn_up": 3665,
+      "ffn_down": 2580,
+      "output": 24
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.25,
+    "actual_sparsity": 0.25,
+    "val_acc": 0.6634464327633218,
+    "test_acc": 0.6516367099154863,
+    "val_acc_pre_ft": 0.6490005236642048,
+    "val_loss": 0.7917465165793722,
+    "test_loss": 0.8112423156854043,
+    "recovery": 0.014445909099117027,
+    "layer_sparsity": {
+      "input_proj": 0.05625,
+      "attn_qkv": 0.22884114583333334,
+      "attn_out": 0.1572265625,
+      "ffn_up": 0.152587890625,
+      "ffn_down": 0.43505859375,
+      "output": 0.7604166666666666
+    },
+    "layer_active": {
+      "input_proj": 1208,
+      "attn_qkv": 2369,
+      "attn_out": 863,
+      "ffn_up": 3471,
+      "ffn_down": 2314,
+      "output": 23
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.3,
+    "actual_sparsity": 0.2999853629976581,
+    "val_acc": 0.6656494339009372,
+    "test_acc": 0.6535293417450303,
+    "val_acc_pre_ft": 0.6463822026399899,
+    "val_loss": 0.7901021733840489,
+    "test_loss": 0.8103891424704358,
+    "recovery": 0.019267231260947315,
+    "layer_sparsity": {
+      "input_proj": 0.0625,
+      "attn_qkv": 0.2893880208333333,
+      "attn_out": 0.203125,
+      "ffn_up": 0.193603515625,
+      "ffn_down": 0.501708984375,
+      "output": 0.7708333333333334
+    },
+    "layer_active": {
+      "input_proj": 1200,
+      "attn_qkv": 2183,
+      "attn_out": 816,
+      "ffn_up": 3303,
+      "ffn_down": 2041,
+      "output": 22
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.35,
+    "actual_sparsity": 0.34997072599531615,
+    "val_acc": 0.6637172935589303,
+    "test_acc": 0.6528508510891561,
+    "val_acc_pre_ft": 0.6497589338919085,
+    "val_loss": 0.7945188429813309,
+    "test_loss": 0.8099294829965986,
+    "recovery": 0.013958359667021747,
+    "layer_sparsity": {
+      "input_proj": 0.10234375,
+      "attn_qkv": 0.3346354166666667,
+      "attn_out": 0.2470703125,
+      "ffn_up": 0.24853515625,
+      "ffn_down": 0.555908203125,
+      "output": 0.78125
+    },
+    "layer_active": {
+      "input_proj": 1149,
+      "attn_qkv": 2044,
+      "attn_out": 771,
+      "ffn_up": 3078,
+      "ffn_down": 1819,
+      "output": 21
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.39999999999999997,
+    "actual_sparsity": 0.39995608899297425,
+    "val_acc": 0.6654869174235721,
+    "test_acc": 0.657028925127961,
+    "val_acc_pre_ft": 0.6275483486520161,
+    "val_loss": 0.7934942044623527,
+    "test_loss": 0.8055758968525991,
+    "recovery": 0.03793856877155599,
+    "layer_sparsity": {
+      "input_proj": 0.14921875,
+      "attn_qkv": 0.3834635416666667,
+      "attn_out": 0.28125,
+      "ffn_up": 0.308349609375,
+      "ffn_down": 0.60302734375,
+      "output": 0.78125
+    },
+    "layer_active": {
+      "input_proj": 1089,
+      "attn_qkv": 1894,
+      "attn_out": 736,
+      "ffn_up": 2833,
+      "ffn_down": 1626,
+      "output": 21
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.44999999999999996,
+    "actual_sparsity": 0.44994145199063235,
+    "val_acc": 0.663771465718052,
+    "test_acc": 0.6544458992977027,
+    "val_acc_pre_ft": 0.6469419816175807,
+    "val_loss": 0.7925514759832099,
+    "test_loss": 0.8030059422953982,
+    "recovery": 0.01682948410047136,
+    "layer_sparsity": {
+      "input_proj": 0.18671875,
+      "attn_qkv": 0.4345703125,
+      "attn_out": 0.32421875,
+      "ffn_up": 0.359619140625,
+      "ffn_down": 0.657470703125,
+      "output": 0.7916666666666666
+    },
+    "layer_active": {
+      "input_proj": 1041,
+      "attn_qkv": 1737,
+      "attn_out": 692,
+      "ffn_up": 2623,
+      "ffn_down": 1403,
+      "output": 20
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.49999999999999994,
+    "actual_sparsity": 0.4999268149882904,
+    "val_acc": 0.6616587515123061,
+    "test_acc": 0.6548506130222592,
+    "val_acc_pre_ft": 0.6081186009137037,
+    "val_loss": 0.7946511808862261,
+    "test_loss": 0.8057060014533225,
+    "recovery": 0.0535401505986024,
+    "layer_sparsity": {
+      "input_proj": 0.20390625,
+      "attn_qkv": 0.48828125,
+      "attn_out": 0.3681640625,
+      "ffn_up": 0.41796875,
+      "ffn_down": 0.709228515625,
+      "output": 0.7916666666666666
+    },
+    "layer_active": {
+      "input_proj": 1019,
+      "attn_qkv": 1572,
+      "attn_out": 647,
+      "ffn_up": 2384,
+      "ffn_down": 1191,
+      "output": 20
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.5499999999999999,
+    "actual_sparsity": 0.5499853629976581,
+    "val_acc": 0.6618212679896712,
+    "test_acc": 0.6513867396738483,
+    "val_acc_pre_ft": 0.5947019628378989,
+    "val_loss": 0.7963197217160852,
+    "test_loss": 0.80947232872457,
+    "recovery": 0.06711930515177233,
+    "layer_sparsity": {
+      "input_proj": 0.26875,
+      "attn_qkv": 0.53515625,
+      "attn_out": 0.408203125,
+      "ffn_up": 0.4677734375,
+      "ffn_down": 0.760986328125,
+      "output": 0.7916666666666666
+    },
+    "layer_active": {
+      "input_proj": 936,
+      "attn_qkv": 1428,
+      "attn_out": 606,
+      "ffn_up": 2180,
+      "ffn_down": 979,
+      "output": 20
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.6,
+    "actual_sparsity": 0.5999707259953162,
+    "val_acc": 0.6582097907148919,
+    "test_acc": 0.6543744792286632,
+    "val_acc_pre_ft": 0.5966341031799057,
+    "val_loss": 0.8025735075765809,
+    "test_loss": 0.8070858604687194,
+    "recovery": 0.06157568753498621,
+    "layer_sparsity": {
+      "input_proj": 0.33515625,
+      "attn_qkv": 0.572265625,
+      "attn_out": 0.447265625,
+      "ffn_up": 0.53125,
+      "ffn_down": 0.805908203125,
+      "output": 0.7916666666666666
+    },
+    "layer_active": {
+      "input_proj": 851,
+      "attn_qkv": 1314,
+      "attn_out": 566,
+      "ffn_up": 1920,
+      "ffn_down": 795,
+      "output": 20
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.65,
+    "actual_sparsity": 0.6499560889929742,
+    "val_acc": 0.6527745174163492,
+    "test_acc": 0.6499583382930604,
+    "val_acc_pre_ft": 0.6146914895538019,
+    "val_loss": 0.8106477939985037,
+    "test_loss": 0.8128735660988722,
+    "recovery": 0.03808302786254725,
+    "layer_sparsity": {
+      "input_proj": 0.3734375,
+      "attn_qkv": 0.6103515625,
+      "attn_out": 0.5126953125,
+      "ffn_up": 0.60107421875,
+      "ffn_down": 0.845703125,
+      "output": 0.8020833333333334
+    },
+    "layer_active": {
+      "input_proj": 802,
+      "attn_qkv": 1197,
+      "attn_out": 499,
+      "ffn_up": 1634,
+      "ffn_down": 632,
+      "output": 19
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.7000000000000001,
+    "actual_sparsity": 0.6999414519906323,
+    "val_acc": 0.6516188446884198,
+    "test_acc": 0.6472919890489227,
+    "val_acc_pre_ft": 0.5746943787356218,
+    "val_loss": 0.8129182079979704,
+    "test_loss": 0.8179548363922011,
+    "recovery": 0.076924465952798,
+    "layer_sparsity": {
+      "input_proj": 0.45703125,
+      "attn_qkv": 0.6575520833333334,
+      "attn_out": 0.5615234375,
+      "ffn_up": 0.657470703125,
+      "ffn_down": 0.882080078125,
+      "output": 0.8125
+    },
+    "layer_active": {
+      "input_proj": 695,
+      "attn_qkv": 1052,
+      "attn_out": 449,
+      "ffn_up": 1403,
+      "ffn_down": 483,
+      "output": 18
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.7500000000000001,
+    "actual_sparsity": 0.75,
+    "val_acc": 0.6467252929810939,
+    "test_acc": 0.6426496845613617,
+    "val_acc_pre_ft": 0.5683562361183843,
+    "val_loss": 0.8189909675918245,
+    "test_loss": 0.8255394708881802,
+    "recovery": 0.07836905686270967,
+    "layer_sparsity": {
+      "input_proj": 0.546875,
+      "attn_qkv": 0.7197265625,
+      "attn_out": 0.6083984375,
+      "ffn_up": 0.716552734375,
+      "ffn_down": 0.903564453125,
+      "output": 0.8125
+    },
+    "layer_active": {
+      "input_proj": 580,
+      "attn_qkv": 861,
+      "attn_out": 401,
+      "ffn_up": 1161,
+      "ffn_down": 395,
+      "output": 18
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.8000000000000002,
+    "actual_sparsity": 0.7999853629976581,
+    "val_acc": 0.6478448509362755,
+    "test_acc": 0.6391501011784312,
+    "val_acc_pre_ft": 0.5266617309810578,
+    "val_loss": 0.8230264711094569,
+    "test_loss": 0.8325417065816243,
+    "recovery": 0.12118311995521769,
+    "layer_sparsity": {
+      "input_proj": 0.60078125,
+      "attn_qkv": 0.8072916666666666,
+      "attn_out": 0.6572265625,
+      "ffn_up": 0.768310546875,
+      "ffn_down": 0.923583984375,
+      "output": 0.8229166666666666
+    },
+    "layer_active": {
+      "input_proj": 511,
+      "attn_qkv": 592,
+      "attn_out": 351,
+      "ffn_up": 949,
+      "ffn_down": 313,
+      "output": 17
+    },
+    "finetuned": true
+  },
+  {
+    "target_sparsity": 0.8500000000000002,
+    "actual_sparsity": 0.8499707259953162,
+    "val_acc": 0.6274400043337728,
+    "test_acc": 0.6157481252231877,
+    "val_acc_pre_ft": 0.45092905252893695,
+    "val_loss": 0.847789286853549,
+    "test_loss": 0.8690999207589161,
+    "recovery": 0.17651095180483584,
+    "layer_sparsity": {
+      "input_proj": 0.684375,
+      "attn_qkv": 0.8570963541666666,
+      "attn_out": 0.7197265625,
+      "ffn_up": 0.832275390625,
+      "ffn_down": 0.947265625,
+      "output": 0.8229166666666666
+    },
+    "layer_active": {
+      "input_proj": 404,
+      "attn_qkv": 439,
+      "attn_out": 287,
+      "ffn_up": 687,
+      "ffn_down": 216,
+      "output": 17
+    },
+    "finetuned": true
+  }
+]

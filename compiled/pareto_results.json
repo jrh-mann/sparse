@@ -1,0 +1,118 @@
+[
+  {
+    "name": "L0: Baseline (246 ops)",
+    "level": 0,
+    "accuracy": 52.12,
+    "us_per_sample": 2.604,
+    "ops_per_timestep": 246
+  },
+  {
+    "name": "L1: Dead paths (t=0.01, 241 ops)",
+    "level": 1,
+    "accuracy": 52.12,
+    "us_per_sample": 2.627,
+    "ops_per_timestep": 241,
+    "threshold": 0.01
+  },
+  {
+    "name": "L1: Dead paths (t=0.05, 241 ops)",
+    "level": 1,
+    "accuracy": 52.12,
+    "us_per_sample": 2.614,
+    "ops_per_timestep": 241,
+    "threshold": 0.05
+  },
+  {
+    "name": "L1: Dead paths (t=0.1, 238 ops)",
+    "level": 1,
+    "accuracy": 47.48,
+    "us_per_sample": 2.576,
+    "ops_per_timestep": 238,
+    "threshold": 0.1
+  },
+  {
+    "name": "L2: EMA sub (235 ops)",
+    "level": 2,
+    "accuracy": 50.86,
+    "us_per_sample": 2.561,
+    "ops_per_timestep": 235
+  },
+  {
+    "name": "L2+L1: Combined (232 ops)",
+    "level": 2,
+    "accuracy": 50.86,
+    "us_per_sample": 2.482,
+    "ops_per_timestep": 232
+  },
+  {
+    "name": "L3: K=24 (187 ops)",
+    "level": 3,
+    "accuracy": 50.76,
+    "us_per_sample": 1.949,
+    "ops_per_timestep": 187,
+    "K": 24
+  },
+  {
+    "name": "L3: K=20 (152 ops)",
+    "level": 3,
+    "accuracy": 49.25,
+    "us_per_sample": 1.869,
+    "ops_per_timestep": 152,
+    "K": 20
+  },
+  {
+    "name": "L3: K=16 (127 ops)",
+    "level": 3,
+    "accuracy": 49.79,
+    "us_per_sample": 1.841,
+    "ops_per_timestep": 127,
+    "K": 16
+  },
+  {
+    "name": "L3: K=12 (103 ops)",
+    "level": 3,
+    "accuracy": 47.3,
+    "us_per_sample": 1.58,
+    "ops_per_timestep": 103,
+    "K": 12
+  },
+  {
+    "name": "L3: K=10 (77 ops)",
+    "level": 3,
+    "accuracy": 44.32,
+    "us_per_sample": 1.02,
+    "ops_per_timestep": 77,
+    "K": 10
+  },
+  {
+    "name": "L3: K=8 (59 ops)",
+    "level": 3,
+    "accuracy": 43.91,
+    "us_per_sample": 1.301,
+    "ops_per_timestep": 59,
+    "K": 8
+  },
+  {
+    "name": "L4: Symbolic (~15 ops)",
+    "level": 4,
+    "accuracy": 44.46,
+    "us_per_sample": 0.25,
+    "ops_per_timestep": 15
+  },
+  {
+    "name": "PyTorch (sparse weights)",
+    "level": -1,
+    "accuracy": 52.12,
+    "us_per_sample": 4.42,
+    "ops_per_timestep": 246,
+    "reference": true
+  },
+  {
+    "name": "Random baseline",
+    "level": -2,
+    "accuracy": 33.3,
+    "us_per_sample": 0.01,
+    "ops_per_timestep": 0,
+    "reference": true
+  }
+]

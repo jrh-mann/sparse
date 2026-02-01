@@ -1,0 +1,356 @@
+=== Benchmark all — 2026-02-01T09:32:52.221451 ===
+
+[09:32:52] Loading FI-2010 test data...
+[09:32:55] Test data: (84010, 100, 40)
+[09:32:55] Found 114 checkpoints
+[09:32:55]   Compiling & benchmarking: rnn_h16_s00.pt
+[09:32:56]     sparsity=0% speedup=0.5x c_acc=52.39% latency=3.6us/sample
+[09:32:56]   Compiling & benchmarking: rnn_h16_s05.pt
+[09:32:57]     sparsity=5% speedup=0.5x c_acc=55.68% latency=4.0us/sample
+[09:32:57]   Compiling & benchmarking: rnn_h16_s10.pt
+[09:32:58]     sparsity=10% speedup=0.4x c_acc=54.97% latency=4.4us/sample
+[09:32:58]   Compiling & benchmarking: rnn_h16_s15.pt
+[09:32:59]     sparsity=15% speedup=0.4x c_acc=51.25% latency=4.6us/sample
+[09:32:59]   Compiling & benchmarking: rnn_h16_s20.pt
+[09:33:00]     sparsity=20% speedup=0.4x c_acc=51.30% latency=4.8us/sample
+[09:33:00]   Compiling & benchmarking: rnn_h16_s25.pt
+[09:33:01]     sparsity=25% speedup=0.5x c_acc=52.31% latency=4.2us/sample
+[09:33:01]   Compiling & benchmarking: rnn_h16_s30.pt
+[09:33:02]     sparsity=30% speedup=0.4x c_acc=52.62% latency=4.8us/sample
+[09:33:02]   Compiling & benchmarking: rnn_h16_s35.pt
+[09:33:03]     sparsity=35% speedup=0.4x c_acc=55.20% latency=5.0us/sample
+[09:33:03]   Compiling & benchmarking: rnn_h16_s40.pt
+[09:33:04]     sparsity=40% speedup=0.4x c_acc=55.70% latency=5.3us/sample
+[09:33:04]   Compiling & benchmarking: rnn_h16_s45.pt
+[09:33:05]     sparsity=45% speedup=0.3x c_acc=49.18% latency=5.7us/sample
+[09:33:05]   Compiling & benchmarking: rnn_h16_s50.pt
+[09:33:06]     sparsity=50% speedup=0.4x c_acc=47.30% latency=4.7us/sample
+[09:33:06]   Compiling & benchmarking: rnn_h16_s55.pt
+[09:33:07]     sparsity=55% speedup=0.5x c_acc=46.95% latency=4.0us/sample
+[09:33:07]   Compiling & benchmarking: rnn_h16_s60.pt
+[09:33:08]     sparsity=60% speedup=0.5x c_acc=46.92% latency=3.8us/sample
+[09:33:08]   Compiling & benchmarking: rnn_h16_s65.pt
+[09:33:09]     sparsity=65% speedup=0.6x c_acc=46.72% latency=3.3us/sample
+[09:33:09]   Compiling & benchmarking: rnn_h16_s70.pt
+[09:33:10]     sparsity=70% speedup=0.7x c_acc=47.75% latency=2.5us/sample
+[09:33:10]   Compiling & benchmarking: rnn_h16_s75.pt
+[09:33:10]     sparsity=75% speedup=0.9x c_acc=48.15% latency=2.0us/sample
+[09:33:10]   Compiling & benchmarking: rnn_h16_s80.pt
+[09:33:11]     sparsity=80% speedup=1.2x c_acc=47.83% latency=1.6us/sample
+[09:33:11]   Compiling & benchmarking: rnn_h16_s85.pt
+[09:33:12]     sparsity=85% speedup=1.4x c_acc=46.87% latency=1.4us/sample
+[09:33:12]   Compiling & benchmarking: rnn_h16_s90.pt
+[09:33:12]     sparsity=90% speedup=1.6x c_acc=43.62% latency=1.1us/sample
+[09:33:12]   Compiling & benchmarking: rnn_h32_s00.pt
+[09:33:14]     sparsity=0% speedup=0.2x c_acc=53.31% latency=10.6us/sample
+[09:33:14]   Compiling & benchmarking: rnn_h32_s05.pt
+[09:33:16]     sparsity=5% speedup=0.2x c_acc=56.10% latency=12.9us/sample
+[09:33:16]   Compiling & benchmarking: rnn_h32_s10.pt
+[09:33:18]     sparsity=10% speedup=0.2x c_acc=54.11% latency=11.7us/sample
+[09:33:18]   Compiling & benchmarking: rnn_h32_s15.pt
+[09:33:20]     sparsity=15% speedup=0.2x c_acc=55.56% latency=11.6us/sample
+[09:33:20]   Compiling & benchmarking: rnn_h32_s20.pt
+[09:33:22]     sparsity=20% speedup=0.2x c_acc=56.64% latency=12.0us/sample
+[09:33:22]   Compiling & benchmarking: rnn_h32_s25.pt
+[09:33:24]     sparsity=25% speedup=0.2x c_acc=55.78% latency=10.8us/sample
+[09:33:24]   Compiling & benchmarking: rnn_h32_s30.pt
+[09:33:26]     sparsity=30% speedup=0.2x c_acc=54.61% latency=11.0us/sample
+[09:33:26]   Compiling & benchmarking: rnn_h32_s35.pt
+[09:33:28]     sparsity=35% speedup=0.2x c_acc=56.04% latency=13.8us/sample
+[09:33:28]   Compiling & benchmarking: rnn_h32_s40.pt
+[09:33:30]     sparsity=40% speedup=0.2x c_acc=53.57% latency=10.9us/sample
+[09:33:30]   Compiling & benchmarking: rnn_h32_s45.pt
+[09:33:32]     sparsity=45% speedup=0.2x c_acc=55.07% latency=13.0us/sample
+[09:33:32]   Compiling & benchmarking: rnn_h32_s50.pt
+[09:33:34]     sparsity=50% speedup=0.2x c_acc=53.91% latency=15.2us/sample
+[09:33:34]   Compiling & benchmarking: rnn_h32_s55.pt
+[09:33:35]     sparsity=55% speedup=0.2x c_acc=54.42% latency=11.6us/sample
+[09:33:35]   Compiling & benchmarking: rnn_h32_s60.pt
+[09:33:37]     sparsity=60% speedup=0.3x c_acc=53.47% latency=10.2us/sample
+[09:33:37]   Compiling & benchmarking: rnn_h32_s65.pt
+[09:33:39]     sparsity=65% speedup=0.3x c_acc=49.80% latency=8.7us/sample
+[09:33:39]   Compiling & benchmarking: rnn_h32_s70.pt
+[09:33:40]     sparsity=70% speedup=0.4x c_acc=48.98% latency=7.1us/sample
+[09:33:40]   Compiling & benchmarking: rnn_h32_s75.pt
+[09:33:41]     sparsity=75% speedup=0.4x c_acc=51.58% latency=7.6us/sample
+[09:33:41]   Compiling & benchmarking: rnn_h32_s80.pt
+[09:33:43]     sparsity=80% speedup=0.3x c_acc=51.67% latency=6.8us/sample
+[09:33:43]   Compiling & benchmarking: rnn_h32_s85.pt
+[09:33:44]     sparsity=85% speedup=0.5x c_acc=50.73% latency=4.8us/sample
+[09:33:44]   Compiling & benchmarking: rnn_h32_s90.pt
+[09:33:45]     sparsity=90% speedup=0.8x c_acc=48.59% latency=3.0us/sample
+[09:33:45]   Compiling & benchmarking: rnn_h8_s00.pt
+[09:33:46]     sparsity=0% speedup=0.8x c_acc=40.56% latency=2.4us/sample
+[09:33:46]   Compiling & benchmarking: rnn_h8_s05.pt
+[09:33:47]     sparsity=5% speedup=0.8x c_acc=40.35% latency=2.2us/sample
+[09:33:47]   Compiling & benchmarking: rnn_h8_s10.pt
+[09:33:47]     sparsity=10% speedup=0.8x c_acc=39.80% latency=2.1us/sample
+[09:33:47]   Compiling & benchmarking: rnn_h8_s15.pt
+[09:33:48]     sparsity=15% speedup=0.7x c_acc=39.88% latency=2.6us/sample
+[09:33:48]   Compiling & benchmarking: rnn_h8_s20.pt
+[09:33:49]     sparsity=20% speedup=0.9x c_acc=40.19% latency=1.8us/sample
+[09:33:49]   Compiling & benchmarking: rnn_h8_s25.pt
+[09:33:50]     sparsity=25% speedup=1.0x c_acc=40.52% latency=1.7us/sample
+[09:33:50]   Compiling & benchmarking: rnn_h8_s30.pt
+[09:33:50]     sparsity=30% speedup=1.0x c_acc=40.47% latency=1.8us/sample
+[09:33:50]   Compiling & benchmarking: rnn_h8_s35.pt
+[09:33:51]     sparsity=35% speedup=1.0x c_acc=40.08% latency=1.7us/sample
+[09:33:51]   Compiling & benchmarking: rnn_h8_s40.pt
+[09:33:52]     sparsity=40% speedup=1.0x c_acc=40.45% latency=1.7us/sample
+[09:33:52]   Compiling & benchmarking: rnn_h8_s45.pt
+[09:33:52]     sparsity=45% speedup=1.0x c_acc=40.74% latency=1.6us/sample
+[09:33:52]   Compiling & benchmarking: rnn_h8_s50.pt
+[09:33:53]     sparsity=50% speedup=1.1x c_acc=41.11% latency=1.7us/sample
+[09:33:53]   Compiling & benchmarking: rnn_h8_s55.pt
+[09:33:54]     sparsity=55% speedup=1.0x c_acc=41.19% latency=1.8us/sample
+[09:33:54]   Compiling & benchmarking: rnn_h8_s60.pt
+[09:33:54]     sparsity=60% speedup=1.1x c_acc=40.43% latency=1.5us/sample
+[09:33:54]   Compiling & benchmarking: rnn_h8_s65.pt
+[09:33:55]     sparsity=65% speedup=1.2x c_acc=40.52% latency=1.4us/sample
+[09:33:55]   Compiling & benchmarking: rnn_h8_s70.pt
+[09:33:56]     sparsity=70% speedup=1.1x c_acc=40.65% latency=1.6us/sample
+[09:33:56]   Compiling & benchmarking: rnn_h8_s75.pt
+[09:33:56]     sparsity=75% speedup=1.6x c_acc=37.04% latency=1.1us/sample
+[09:33:56]   Compiling & benchmarking: rnn_h8_s80.pt
+[09:33:57]     sparsity=80% speedup=1.7x c_acc=37.80% latency=1.1us/sample
+[09:33:57]   Compiling & benchmarking: rnn_h8_s85.pt
+[09:33:58]     sparsity=85% speedup=1.1x c_acc=38.12% latency=1.5us/sample
+[09:33:58]   Compiling & benchmarking: rnn_h8_s90.pt
+[09:33:58]     sparsity=90% speedup=1.7x c_acc=37.55% latency=1.1us/sample
+[09:33:58]   Compiling & benchmarking: trans_d16_s00.pt
+[09:34:03]     sparsity=0% speedup=1.3x c_acc=62.95% latency=7.1us/sample
+[09:34:03]   Compiling & benchmarking: trans_d16_s05.pt
+[09:34:07]     sparsity=5% speedup=1.1x c_acc=63.48% latency=7.1us/sample
+[09:34:07]   Compiling & benchmarking: trans_d16_s10.pt
+[09:34:10]     sparsity=10% speedup=1.3x c_acc=63.50% latency=6.1us/sample
+[09:34:10]   Compiling & benchmarking: trans_d16_s15.pt
+[09:34:12]     sparsity=15% speedup=1.3x c_acc=63.38% latency=6.2us/sample
+[09:34:12]   Compiling & benchmarking: trans_d16_s20.pt
+[09:34:15]     sparsity=20% speedup=1.2x c_acc=63.21% latency=6.5us/sample
+[09:34:15]   Compiling & benchmarking: trans_d16_s25.pt
+[09:34:20]     sparsity=25% speedup=1.2x c_acc=63.29% latency=6.6us/sample
+[09:34:20]   Compiling & benchmarking: trans_d16_s30.pt
+[09:34:23]     sparsity=30% speedup=1.1x c_acc=62.85% latency=6.4us/sample
+[09:34:23]   Compiling & benchmarking: trans_d16_s35.pt
+[09:34:27]     sparsity=35% speedup=1.3x c_acc=62.78% latency=6.5us/sample
+[09:34:27]   Compiling & benchmarking: trans_d16_s40.pt
+[09:34:30]     sparsity=40% speedup=1.3x c_acc=62.34% latency=6.5us/sample
+[09:34:30]   Compiling & benchmarking: trans_d16_s45.pt
+[09:34:34]     sparsity=45% speedup=1.1x c_acc=62.72% latency=6.4us/sample
+[09:34:34]   Compiling & benchmarking: trans_d16_s50.pt
+[09:34:39]     sparsity=50% speedup=1.1x c_acc=62.34% latency=6.9us/sample
+[09:34:39]   Compiling & benchmarking: trans_d16_s55.pt
+[09:34:43]     sparsity=55% speedup=1.2x c_acc=61.78% latency=6.5us/sample
+[09:34:43]   Compiling & benchmarking: trans_d16_s60.pt
+[09:34:49]     sparsity=59% speedup=1.2x c_acc=61.56% latency=6.5us/sample
+[09:34:49]   Compiling & benchmarking: trans_d16_s65.pt
+[09:34:52]     sparsity=64% speedup=1.2x c_acc=60.95% latency=6.4us/sample
+[09:34:52]   Compiling & benchmarking: trans_d16_s70.pt
+[09:34:55]     sparsity=69% speedup=1.1x c_acc=60.91% latency=6.7us/sample
+[09:34:55]   Compiling & benchmarking: trans_d16_s75.pt
+[09:34:58]     sparsity=74% speedup=1.2x c_acc=60.35% latency=6.7us/sample
+[09:34:58]   Compiling & benchmarking: trans_d16_s80.pt
+[09:35:01]     sparsity=79% speedup=1.1x c_acc=58.18% latency=6.9us/sample
+[09:35:01]   Compiling & benchmarking: trans_d16_s85.pt
+[09:35:04]     sparsity=84% speedup=1.1x c_acc=56.18% latency=6.6us/sample
+[09:35:04]   Compiling & benchmarking: trans_d16_s90.pt
+[09:35:07]     sparsity=89% speedup=1.1x c_acc=51.79% latency=6.9us/sample
+[09:35:07]   Compiling & benchmarking: trans_d32_s00.pt
+[09:35:20]     sparsity=0% speedup=1.1x c_acc=64.05% latency=9.9us/sample
+[09:35:20]   Compiling & benchmarking: trans_d32_s05.pt
+[09:35:33]     sparsity=5% speedup=1.0x c_acc=64.17% latency=10.0us/sample
+[09:35:33]   Compiling & benchmarking: trans_d32_s10.pt
+[09:35:44]     sparsity=10% speedup=1.0x c_acc=63.98% latency=10.7us/sample
+[09:35:44]   Compiling & benchmarking: trans_d32_s15.pt
+[09:35:58]     sparsity=15% speedup=1.0x c_acc=64.15% latency=10.9us/sample
+[09:35:58]   Compiling & benchmarking: trans_d32_s20.pt
+[09:36:11]     sparsity=20% speedup=1.1x c_acc=64.04% latency=9.9us/sample
+[09:36:11]   Compiling & benchmarking: trans_d32_s25.pt
+[09:36:22]     sparsity=25% speedup=1.1x c_acc=64.33% latency=9.9us/sample
+[09:36:22]   Compiling & benchmarking: trans_d32_s30.pt
+[09:36:35]     sparsity=30% speedup=1.0x c_acc=64.32% latency=9.8us/sample
+[09:36:35]   Compiling & benchmarking: trans_d32_s35.pt
+[09:36:51]     sparsity=35% speedup=0.7x c_acc=64.63% latency=13.9us/sample
+[09:36:51]   Compiling & benchmarking: trans_d32_s40.pt
+[09:37:06]     sparsity=40% speedup=1.1x c_acc=64.47% latency=10.4us/sample
+[09:37:06]   Compiling & benchmarking: trans_d32_s45.pt
+[09:37:18]     sparsity=45% speedup=0.9x c_acc=64.54% latency=10.0us/sample
+[09:37:18]   Compiling & benchmarking: trans_d32_s50.pt
+[09:37:28]     sparsity=50% speedup=0.9x c_acc=64.67% latency=9.4us/sample
+[09:37:28]   Compiling & benchmarking: trans_d32_s55.pt
+[09:37:33]     sparsity=55% speedup=1.0x c_acc=64.63% latency=9.3us/sample
+[09:37:33]   Compiling & benchmarking: trans_d32_s60.pt
+[09:37:40]     sparsity=60% speedup=1.0x c_acc=64.55% latency=9.5us/sample
+[09:37:40]   Compiling & benchmarking: trans_d32_s65.pt
+[09:37:47]     sparsity=65% speedup=0.9x c_acc=64.60% latency=9.4us/sample
+[09:37:47]   Compiling & benchmarking: trans_d32_s70.pt
+[09:37:56]     sparsity=70% speedup=0.9x c_acc=64.55% latency=9.3us/sample
+[09:37:56]   Compiling & benchmarking: trans_d32_s75.pt
+[09:38:02]     sparsity=75% speedup=0.9x c_acc=64.42% latency=9.4us/sample
+[09:38:02]   Compiling & benchmarking: trans_d32_s80.pt
+[09:38:07]     sparsity=80% speedup=0.9x c_acc=63.37% latency=11.5us/sample
+[09:38:07]   Compiling & benchmarking: trans_d32_s85.pt
+[09:38:12]     sparsity=85% speedup=1.0x c_acc=61.59% latency=9.2us/sample
+[09:38:12]   Compiling & benchmarking: trans_d32_s90.pt
+[09:38:16]     sparsity=90% speedup=0.9x c_acc=56.93% latency=9.4us/sample
+[09:38:16]   Compiling & benchmarking: trans_d8_s00.pt
+[09:38:19]     sparsity=0% speedup=1.1x c_acc=58.07% latency=5.0us/sample
+[09:38:19]   Compiling & benchmarking: trans_d8_s05.pt
+[09:38:21]     sparsity=5% speedup=1.2x c_acc=58.64% latency=4.9us/sample
+[09:38:21]   Compiling & benchmarking: trans_d8_s10.pt
+[09:38:23]     sparsity=10% speedup=1.2x c_acc=58.52% latency=5.0us/sample
+[09:38:23]   Compiling & benchmarking: trans_d8_s15.pt
+[09:38:25]     sparsity=15% speedup=1.1x c_acc=58.11% latency=5.1us/sample
+[09:38:25]   Compiling & benchmarking: trans_d8_s20.pt
+[09:38:27]     sparsity=20% speedup=1.1x c_acc=58.42% latency=5.0us/sample
+[09:38:27]   Compiling & benchmarking: trans_d8_s25.pt
+[09:38:29]     sparsity=25% speedup=1.1x c_acc=58.26% latency=4.9us/sample
+[09:38:29]   Compiling & benchmarking: trans_d8_s30.pt
+[09:38:31]     sparsity=30% speedup=1.2x c_acc=58.42% latency=5.0us/sample
+[09:38:31]   Compiling & benchmarking: trans_d8_s35.pt
+[09:38:33]     sparsity=34% speedup=1.1x c_acc=58.16% latency=5.0us/sample
+[09:38:33]   Compiling & benchmarking: trans_d8_s40.pt
+[09:38:35]     sparsity=39% speedup=1.1x c_acc=57.96% latency=4.9us/sample
+[09:38:35]   Compiling & benchmarking: trans_d8_s45.pt
+[09:38:37]     sparsity=44% speedup=1.1x c_acc=57.54% latency=4.9us/sample
+[09:38:37]   Compiling & benchmarking: trans_d8_s50.pt
+[09:38:39]     sparsity=49% speedup=1.2x c_acc=54.38% latency=5.0us/sample
+[09:38:39]   Compiling & benchmarking: trans_d8_s55.pt
+[09:38:41]     sparsity=54% speedup=1.1x c_acc=53.88% latency=5.0us/sample
+[09:38:41]   Compiling & benchmarking: trans_d8_s60.pt
+[09:38:43]     sparsity=59% speedup=1.1x c_acc=53.18% latency=5.0us/sample
+[09:38:43]   Compiling & benchmarking: trans_d8_s65.pt
+[09:38:45]     sparsity=64% speedup=1.1x c_acc=53.83% latency=4.9us/sample
+[09:38:45]   Compiling & benchmarking: trans_d8_s70.pt
+[09:38:47]     sparsity=69% speedup=0.7x c_acc=53.72% latency=8.3us/sample
+[09:38:47]   Compiling & benchmarking: trans_d8_s75.pt
+[09:38:49]     sparsity=74% speedup=1.1x c_acc=52.58% latency=4.9us/sample
+[09:38:49]   Compiling & benchmarking: trans_d8_s80.pt
+[09:38:51]     sparsity=79% speedup=1.1x c_acc=51.79% latency=4.9us/sample
+[09:38:51]   Compiling & benchmarking: trans_d8_s85.pt
+[09:38:53]     sparsity=84% speedup=1.2x c_acc=45.70% latency=5.0us/sample
+[09:38:53]   Compiling & benchmarking: trans_d8_s90.pt
+[09:38:54]     sparsity=89% speedup=1.1x c_acc=39.71% latency=4.9us/sample
+[09:38:54] Saved /Users/james/Documents/main/ichack/sparse/writeup/pruning_results/benchmark_results.json
+[09:38:55] Saved /Users/james/Documents/main/ichack/sparse/writeup/pruning_results/speedup_graph.png
+[09:38:55] 
+======================================================================
+[09:38:55] BENCHMARK SUMMARY
+[09:38:55] ======================================================================
+[09:38:55]                Checkpoint  Sparsity  Speedup  C us/samp   C Acc
+[09:38:55] -----------------------------------------------------------------
+[09:38:55]            rnn_h16_s00.pt       0%     0.5x        3.6  52.39%
+[09:38:55]            rnn_h16_s05.pt       5%     0.5x        4.0  55.68%
+[09:38:55]            rnn_h16_s10.pt      10%     0.4x        4.4  54.97%
+[09:38:55]            rnn_h16_s15.pt      15%     0.4x        4.6  51.25%
+[09:38:55]            rnn_h16_s20.pt      20%     0.4x        4.8  51.30%
+[09:38:55]            rnn_h16_s25.pt      25%     0.5x        4.2  52.31%
+[09:38:55]            rnn_h16_s30.pt      30%     0.4x        4.8  52.62%
+[09:38:55]            rnn_h16_s35.pt      35%     0.4x        5.0  55.20%
+[09:38:55]            rnn_h16_s40.pt      40%     0.4x        5.3  55.70%
+[09:38:55]            rnn_h16_s45.pt      45%     0.3x        5.7  49.18%
+[09:38:55]            rnn_h16_s50.pt      50%     0.4x        4.7  47.30%
+[09:38:55]            rnn_h16_s55.pt      55%     0.5x        4.0  46.95%
+[09:38:55]            rnn_h16_s60.pt      60%     0.5x        3.8  46.92%
+[09:38:55]            rnn_h16_s65.pt      65%     0.6x        3.3  46.72%
+[09:38:55]            rnn_h16_s70.pt      70%     0.7x        2.5  47.75%
+[09:38:55]            rnn_h16_s75.pt      75%     0.9x        2.0  48.15%
+[09:38:55]            rnn_h16_s80.pt      80%     1.2x        1.6  47.83%
+[09:38:55]            rnn_h16_s85.pt      85%     1.4x        1.4  46.87%
+[09:38:55]            rnn_h16_s90.pt      90%     1.6x        1.1  43.62%
+[09:38:55]            rnn_h32_s00.pt       0%     0.2x       10.6  53.31%
+[09:38:55]            rnn_h32_s05.pt       5%     0.2x       12.9  56.10%
+[09:38:55]            rnn_h32_s10.pt      10%     0.2x       11.7  54.11%
+[09:38:55]            rnn_h32_s15.pt      15%     0.2x       11.6  55.56%
+[09:38:55]            rnn_h32_s20.pt      20%     0.2x       12.0  56.64%
+[09:38:55]            rnn_h32_s25.pt      25%     0.2x       10.8  55.78%
+[09:38:55]            rnn_h32_s30.pt      30%     0.2x       11.0  54.61%
+[09:38:55]            rnn_h32_s35.pt      35%     0.2x       13.8  56.04%
+[09:38:55]            rnn_h32_s40.pt      40%     0.2x       10.9  53.57%
+[09:38:55]            rnn_h32_s45.pt      45%     0.2x       13.0  55.07%
+[09:38:55]            rnn_h32_s50.pt      50%     0.2x       15.2  53.91%
+[09:38:55]            rnn_h32_s55.pt      55%     0.2x       11.6  54.42%
+[09:38:55]            rnn_h32_s60.pt      60%     0.3x       10.2  53.47%
+[09:38:55]            rnn_h32_s65.pt      65%     0.3x        8.7  49.80%
+[09:38:55]            rnn_h32_s70.pt      70%     0.4x        7.1  48.98%
+[09:38:55]            rnn_h32_s75.pt      75%     0.4x        7.6  51.58%
+[09:38:55]            rnn_h32_s80.pt      80%     0.3x        6.8  51.67%
+[09:38:55]            rnn_h32_s85.pt      85%     0.5x        4.8  50.73%
+[09:38:55]            rnn_h32_s90.pt      90%     0.8x        3.0  48.59%
+[09:38:55]             rnn_h8_s00.pt       0%     0.8x        2.4  40.56%
+[09:38:55]             rnn_h8_s05.pt       5%     0.8x        2.2  40.35%
+[09:38:55]             rnn_h8_s10.pt      10%     0.8x        2.1  39.80%
+[09:38:55]             rnn_h8_s15.pt      15%     0.7x        2.6  39.88%
+[09:38:55]             rnn_h8_s20.pt      20%     0.9x        1.8  40.19%
+[09:38:55]             rnn_h8_s25.pt      25%     1.0x        1.7  40.52%
+[09:38:55]             rnn_h8_s30.pt      30%     1.0x        1.8  40.47%
+[09:38:55]             rnn_h8_s35.pt      35%     1.0x        1.7  40.08%
+[09:38:55]             rnn_h8_s40.pt      40%     1.0x        1.7  40.45%
+[09:38:55]             rnn_h8_s45.pt      45%     1.0x        1.6  40.74%
+[09:38:55]             rnn_h8_s50.pt      50%     1.1x        1.7  41.11%
+[09:38:55]             rnn_h8_s55.pt      55%     1.0x        1.8  41.19%
+[09:38:55]             rnn_h8_s60.pt      60%     1.1x        1.5  40.43%
+[09:38:55]             rnn_h8_s65.pt      65%     1.2x        1.4  40.52%
+[09:38:55]             rnn_h8_s70.pt      70%     1.1x        1.6  40.65%
+[09:38:55]             rnn_h8_s75.pt      75%     1.6x        1.1  37.04%
+[09:38:55]             rnn_h8_s80.pt      80%     1.7x        1.1  37.80%
+[09:38:55]             rnn_h8_s85.pt      85%     1.1x        1.5  38.12%
+[09:38:55]             rnn_h8_s90.pt      90%     1.7x        1.1  37.55%
+[09:38:55]          trans_d16_s00.pt       0%     1.3x        7.1  62.95%
+[09:38:55]          trans_d16_s05.pt       5%     1.1x        7.1  63.48%
+[09:38:55]          trans_d16_s10.pt      10%     1.3x        6.1  63.50%
+[09:38:55]          trans_d16_s15.pt      15%     1.3x        6.2  63.38%
+[09:38:55]          trans_d16_s20.pt      20%     1.2x        6.5  63.21%
+[09:38:55]          trans_d16_s25.pt      25%     1.2x        6.6  63.29%
+[09:38:55]          trans_d16_s30.pt      30%     1.1x        6.4  62.85%
+[09:38:55]          trans_d16_s35.pt      35%     1.3x        6.5  62.78%
+[09:38:55]          trans_d16_s40.pt      40%     1.3x        6.5  62.34%
+[09:38:55]          trans_d16_s45.pt      45%     1.1x        6.4  62.72%
+[09:38:55]          trans_d16_s50.pt      50%     1.1x        6.9  62.34%
+[09:38:55]          trans_d16_s55.pt      55%     1.2x        6.5  61.78%
+[09:38:55]          trans_d16_s60.pt      59%     1.2x        6.5  61.56%
+[09:38:55]          trans_d16_s65.pt      64%     1.2x        6.4  60.95%
+[09:38:55]          trans_d16_s70.pt      69%     1.1x        6.7  60.91%
+[09:38:55]          trans_d16_s75.pt      74%     1.2x        6.7  60.35%
+[09:38:55]          trans_d16_s80.pt      79%     1.1x        6.9  58.18%
+[09:38:55]          trans_d16_s85.pt      84%     1.1x        6.6  56.18%
+[09:38:55]          trans_d16_s90.pt      89%     1.1x        6.9  51.79%
+[09:38:55]          trans_d32_s00.pt       0%     1.1x        9.9  64.05%
+[09:38:55]          trans_d32_s05.pt       5%     1.0x       10.0  64.17%
+[09:38:55]          trans_d32_s10.pt      10%     1.0x       10.7  63.98%
+[09:38:55]          trans_d32_s15.pt      15%     1.0x       10.9  64.15%
+[09:38:55]          trans_d32_s20.pt      20%     1.1x        9.9  64.04%
+[09:38:55]          trans_d32_s25.pt      25%     1.1x        9.9  64.33%
+[09:38:55]          trans_d32_s30.pt      30%     1.0x        9.8  64.32%
+[09:38:55]          trans_d32_s35.pt      35%     0.7x       13.9  64.63%
+[09:38:55]          trans_d32_s40.pt      40%     1.1x       10.4  64.47%
+[09:38:55]          trans_d32_s45.pt      45%     0.9x       10.0  64.54%
+[09:38:55]          trans_d32_s50.pt      50%     0.9x        9.4  64.67%
+[09:38:55]          trans_d32_s55.pt      55%     1.0x        9.3  64.63%
+[09:38:55]          trans_d32_s60.pt      60%     1.0x        9.5  64.55%
+[09:38:55]          trans_d32_s65.pt      65%     0.9x        9.4  64.60%
+[09:38:55]          trans_d32_s70.pt      70%     0.9x        9.3  64.55%
+[09:38:55]          trans_d32_s75.pt      75%     0.9x        9.4  64.42%
+[09:38:55]          trans_d32_s80.pt      80%     0.9x       11.5  63.37%
+[09:38:55]          trans_d32_s85.pt      85%     1.0x        9.2  61.59%
+[09:38:55]          trans_d32_s90.pt      90%     0.9x        9.4  56.93%
+[09:38:55]           trans_d8_s00.pt       0%     1.1x        5.0  58.07%
+[09:38:55]           trans_d8_s05.pt       5%     1.2x        4.9  58.64%
+[09:38:55]           trans_d8_s10.pt      10%     1.2x        5.0  58.52%
+[09:38:55]           trans_d8_s15.pt      15%     1.1x        5.1  58.11%
+[09:38:55]           trans_d8_s20.pt      20%     1.1x        5.0  58.42%
+[09:38:55]           trans_d8_s25.pt      25%     1.1x        4.9  58.26%
+[09:38:55]           trans_d8_s30.pt      30%     1.2x        5.0  58.42%
+[09:38:55]           trans_d8_s35.pt      34%     1.1x        5.0  58.16%
+[09:38:55]           trans_d8_s40.pt      39%     1.1x        4.9  57.96%
+[09:38:55]           trans_d8_s45.pt      44%     1.1x        4.9  57.54%
+[09:38:55]           trans_d8_s50.pt      49%     1.2x        5.0  54.38%
+[09:38:55]           trans_d8_s55.pt      54%     1.1x        5.0  53.88%
+[09:38:55]           trans_d8_s60.pt      59%     1.1x        5.0  53.18%
+[09:38:55]           trans_d8_s65.pt      64%     1.1x        4.9  53.83%
+[09:38:55]           trans_d8_s70.pt      69%     0.7x        8.3  53.72%
+[09:38:55]           trans_d8_s75.pt      74%     1.1x        4.9  52.58%
+[09:38:55]           trans_d8_s80.pt      79%     1.1x        4.9  51.79%
+[09:38:55]           trans_d8_s85.pt      84%     1.2x        5.0  45.70%
+[09:38:55]           trans_d8_s90.pt      89%     1.1x        4.9  39.71%
+[09:38:55] ======================================================================

@@ -1,0 +1,25 @@
+# Data
+data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Compiled shared libraries
+*.dylib
+*.so
+*.o
+
+# Temp
+/tmp/

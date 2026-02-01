@@ -1,0 +1,94 @@
+{
+  "symbolic_acc": 0.3197,
+  "transformer_acc": 0.6157,
+  "twostage_results": [
+    {
+      "threshold": 0.0,
+      "accuracy": 0.3197,
+      "fast_fraction": 1.0,
+      "estimated_us": 0.3,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    },
+    {
+      "threshold": 0.05,
+      "accuracy": 0.3241,
+      "fast_fraction": 0.9832,
+      "estimated_us": 0.329,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    },
+    {
+      "threshold": 0.1,
+      "accuracy": 0.3275,
+      "fast_fraction": 0.9682,
+      "estimated_us": 0.356,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    },
+    {
+      "threshold": 0.15,
+      "accuracy": 0.3312,
+      "fast_fraction": 0.9553,
+      "estimated_us": 0.378,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    },
+    {
+      "threshold": 0.2,
+      "accuracy": 0.3352,
+      "fast_fraction": 0.9421,
+      "estimated_us": 0.401,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 0.3429,
+      "fast_fraction": 0.9161,
+      "estimated_us": 0.447,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.3636,
+      "fast_fraction": 0.8544,
+      "estimated_us": 0.555,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.3947,
+      "fast_fraction": 0.7686,
+      "estimated_us": 0.705,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    },
+    {
+      "threshold": 1.0,
+      "accuracy": 0.4412,
+      "fast_fraction": 0.6293,
+      "estimated_us": 0.949,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    },
+    {
+      "threshold": 1.5,
+      "accuracy": 0.484,
+      "fast_fraction": 0.4902,
+      "estimated_us": 1.192,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    },
+    {
+      "threshold": 2.0,
+      "accuracy": 0.4981,
+      "fast_fraction": 0.4422,
+      "estimated_us": 1.276,
+      "sym_us": 0.3,
+      "trans_us": 1.75
+    }
+  ]
+}

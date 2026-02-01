@@ -1,0 +1,161 @@
+=== Training all models — 2026-02-01T04:28:37.777851 ===
+
+[04:28:37] Loading FI-2010 data...
+[04:28:40] Data loaded.
+[04:28:40] 
+========== TRAINING RNNs ==========
+[04:28:40] 
+--- RNN h=8 ---
+[04:28:40]   rnn_h8: 408 params
+[04:28:44]   rnn_h8 E001: train_loss=1.0555 train_acc=42.6% | val_loss=1.1390 val_acc=35.3% (best=35.3% @E1)
+[04:28:58]   rnn_h8 E005: train_loss=1.0266 train_acc=45.1% | val_loss=1.1405 val_acc=34.7% (best=35.3% @E1)
+[04:29:15]   rnn_h8 E010: train_loss=1.0234 train_acc=45.6% | val_loss=1.1373 val_acc=34.5% (best=35.3% @E1)
+[04:29:32]   rnn_h8 E015: train_loss=1.0208 train_acc=45.8% | val_loss=1.1359 val_acc=34.3% (best=35.3% @E1)
+[04:29:50]   rnn_h8 E020: train_loss=1.0188 train_acc=46.2% | val_loss=1.1327 val_acc=34.3% (best=35.3% @E1)
+[04:30:07]   rnn_h8 E025: train_loss=1.0173 train_acc=46.6% | val_loss=1.1307 val_acc=34.0% (best=35.3% @E1)
+[04:30:25]   rnn_h8 E030: train_loss=1.0148 train_acc=47.3% | val_loss=1.1238 val_acc=36.5% (best=36.5% @E30)
+[04:30:42]   rnn_h8 E035: train_loss=1.0087 train_acc=48.0% | val_loss=1.1178 val_acc=37.1% (best=38.3% @E34)
+[04:31:00]   rnn_h8 E040: train_loss=1.0012 train_acc=48.6% | val_loss=1.1025 val_acc=37.7% (best=38.3% @E34)
+[04:31:17]   rnn_h8 E045: train_loss=0.9999 train_acc=48.7% | val_loss=1.1068 val_acc=38.3% (best=38.4% @E44)
+[04:31:35]   rnn_h8 E050: train_loss=0.9977 train_acc=49.0% | val_loss=1.1095 val_acc=38.2% (best=38.9% @E48)
+[04:31:52]   rnn_h8 E055: train_loss=0.9957 train_acc=49.2% | val_loss=1.1162 val_acc=38.0% (best=38.9% @E48)
+[04:32:09]   rnn_h8 E060: train_loss=0.9940 train_acc=49.5% | val_loss=1.1302 val_acc=36.7% (best=38.9% @E48)
+[04:32:27]   rnn_h8 E065: train_loss=0.9923 train_acc=49.4% | val_loss=1.1195 val_acc=36.7% (best=38.9% @E48)
+[04:32:44]   rnn_h8 E070: train_loss=0.9920 train_acc=49.4% | val_loss=1.1324 val_acc=38.0% (best=38.9% @E48)
+[04:33:02]   rnn_h8 E075: train_loss=0.9906 train_acc=49.7% | val_loss=1.1309 val_acc=37.7% (best=38.9% @E48)
+[04:33:13]   rnn_h8 Early stopping at E78 (no improvement for 30 epochs)
+[04:33:14]   rnn_h8 DONE: val=38.86% test=40.56% params=408 (best @E48)
+[04:33:14] 
+--- RNN h=16 ---
+[04:33:14]   rnn_h16: 944 params
+[04:33:17]   rnn_h16 E001: train_loss=1.0434 train_acc=43.3% | val_loss=1.1290 val_acc=34.5% (best=34.5% @E1)
+[04:33:33]   rnn_h16 E005: train_loss=1.0225 train_acc=46.0% | val_loss=1.1184 val_acc=36.2% (best=36.2% @E5)
+[04:33:52]   rnn_h16 E010: train_loss=1.0154 train_acc=46.6% | val_loss=1.1286 val_acc=36.9% (best=37.1% @E9)
+[04:34:11]   rnn_h16 E015: train_loss=1.0077 train_acc=47.4% | val_loss=1.1334 val_acc=37.5% (best=37.5% @E15)
+[04:34:30]   rnn_h16 E020: train_loss=0.9921 train_acc=48.5% | val_loss=1.1635 val_acc=37.0% (best=37.5% @E15)
+[04:34:49]   rnn_h16 E025: train_loss=0.9628 train_acc=50.8% | val_loss=1.1172 val_acc=41.0% (best=41.0% @E25)
+[04:35:08]   rnn_h16 E030: train_loss=0.9405 train_acc=52.6% | val_loss=1.1824 val_acc=40.9% (best=42.1% @E28)
+[04:35:27]   rnn_h16 E035: train_loss=0.9261 train_acc=54.2% | val_loss=1.1515 val_acc=41.3% (best=43.6% @E31)
+[04:35:46]   rnn_h16 E040: train_loss=0.9122 train_acc=55.6% | val_loss=1.0749 val_acc=45.5% (best=46.3% @E39)
+[04:36:05]   rnn_h16 E045: train_loss=0.9033 train_acc=56.1% | val_loss=1.0222 val_acc=49.1% (best=49.5% @E43)
+[04:36:24]   rnn_h16 E050: train_loss=0.8935 train_acc=57.0% | val_loss=1.0469 val_acc=47.3% (best=50.4% @E49)
+[04:36:43]   rnn_h16 E055: train_loss=0.8858 train_acc=57.6% | val_loss=1.0685 val_acc=46.0% (best=50.4% @E49)
+[04:37:02]   rnn_h16 E060: train_loss=0.8819 train_acc=57.7% | val_loss=1.0729 val_acc=47.5% (best=50.4% @E49)
+[04:37:20]   rnn_h16 E065: train_loss=0.8769 train_acc=58.0% | val_loss=1.0205 val_acc=50.8% (best=50.8% @E65)
+[04:37:39]   rnn_h16 E070: train_loss=0.8725 train_acc=58.3% | val_loss=1.0081 val_acc=51.2% (best=51.2% @E70)
+[04:37:58]   rnn_h16 E075: train_loss=0.8684 train_acc=58.6% | val_loss=0.9934 val_acc=51.9% (best=52.6% @E73)
+[04:38:17]   rnn_h16 E080: train_loss=0.8655 train_acc=58.9% | val_loss=1.0265 val_acc=49.5% (best=52.6% @E73)
+[04:38:36]   rnn_h16 E085: train_loss=0.8640 train_acc=59.1% | val_loss=0.9664 val_acc=53.4% (best=53.4% @E85)
+[04:38:55]   rnn_h16 E090: train_loss=0.8625 train_acc=59.2% | val_loss=1.0016 val_acc=51.1% (best=53.4% @E85)
+[04:39:14]   rnn_h16 E095: train_loss=0.8573 train_acc=59.6% | val_loss=0.9770 val_acc=52.7% (best=53.7% @E92)
+[04:39:33]   rnn_h16 E100: train_loss=0.8575 train_acc=59.7% | val_loss=0.9900 val_acc=52.1% (best=53.7% @E92)
+[04:39:33]   rnn_h16 DONE: val=53.68% test=52.39% params=944 (best @E92)
+[04:39:33] 
+--- RNN h=32 ---
+[04:39:33]   rnn_h32: 2,400 params
+[04:39:38]   rnn_h32 E001: train_loss=1.0361 train_acc=44.0% | val_loss=1.1270 val_acc=34.9% (best=34.9% @E1)
+[04:39:56]   rnn_h32 E005: train_loss=1.0161 train_acc=46.4% | val_loss=1.1302 val_acc=35.3% (best=35.5% @E4)
+[04:40:18]   rnn_h32 E010: train_loss=1.0049 train_acc=47.9% | val_loss=1.1300 val_acc=36.7% (best=36.7% @E10)
+[04:40:40]   rnn_h32 E015: train_loss=0.9898 train_acc=49.5% | val_loss=1.1527 val_acc=36.7% (best=37.4% @E14)
+[04:41:04]   rnn_h32 E020: train_loss=0.9736 train_acc=51.2% | val_loss=1.0992 val_acc=40.2% (best=40.2% @E20)
+[04:41:27]   rnn_h32 E025: train_loss=0.9537 train_acc=53.2% | val_loss=1.0967 val_acc=42.7% (best=42.7% @E25)
+[04:41:49]   rnn_h32 E030: train_loss=0.9322 train_acc=54.2% | val_loss=1.1173 val_acc=43.0% (best=44.8% @E29)
+[04:42:12]   rnn_h32 E035: train_loss=0.9121 train_acc=55.9% | val_loss=1.0710 val_acc=45.7% (best=46.2% @E34)
+[04:42:34]   rnn_h32 E040: train_loss=0.8957 train_acc=57.2% | val_loss=1.0698 val_acc=47.2% (best=51.0% @E39)
+[04:42:57]   rnn_h32 E045: train_loss=0.8720 train_acc=58.9% | val_loss=1.0162 val_acc=51.9% (best=51.9% @E45)
+[04:43:20]   rnn_h32 E050: train_loss=0.8607 train_acc=59.7% | val_loss=1.0026 val_acc=52.8% (best=52.8% @E49)
+[04:43:43]   rnn_h32 E055: train_loss=0.8495 train_acc=60.6% | val_loss=1.0129 val_acc=52.6% (best=52.8% @E49)
+[04:44:06]   rnn_h32 E060: train_loss=0.8469 train_acc=60.9% | val_loss=0.9855 val_acc=53.9% (best=53.9% @E58)
+[04:44:29]   rnn_h32 E065: train_loss=0.8346 train_acc=61.6% | val_loss=0.9774 val_acc=53.8% (best=54.3% @E63)
+[04:44:51]   rnn_h32 E070: train_loss=0.8300 train_acc=61.9% | val_loss=1.0001 val_acc=53.6% (best=54.3% @E63)
+[04:45:15]   rnn_h32 E075: train_loss=0.8238 train_acc=62.3% | val_loss=0.9869 val_acc=53.5% (best=54.3% @E63)
+[04:45:38]   rnn_h32 E080: train_loss=0.8197 train_acc=62.5% | val_loss=1.0667 val_acc=52.3% (best=54.3% @E63)
+[04:46:00]   rnn_h32 E085: train_loss=0.8138 train_acc=62.9% | val_loss=1.0450 val_acc=52.8% (best=54.3% @E63)
+[04:46:22]   rnn_h32 E090: train_loss=0.8134 train_acc=62.9% | val_loss=1.0361 val_acc=52.2% (best=54.3% @E63)
+[04:46:35]   rnn_h32 Early stopping at E93 (no improvement for 30 epochs)
+[04:46:36]   rnn_h32 DONE: val=54.33% test=53.31% params=2,400 (best @E63)
+[04:46:36] 
+========== TRAINING TRANSFORMERS ==========
+[04:46:36] 
+--- Transformer d_model=8 ---
+[04:46:36]   trans_d8: 1,928 params (d_model=8, dim_ff=32)
+[04:46:43]   trans_d8 E001: train_loss=1.0383 train_acc=42.4% | val_loss=1.1170 val_acc=35.4% (best=35.4% @E1)
+[04:47:44]   trans_d8 E010: train_loss=0.9588 train_acc=51.4% | val_loss=1.0917 val_acc=40.1% (best=40.1% @E10)
+[04:48:53]   trans_d8 E020: train_loss=0.9328 train_acc=53.7% | val_loss=1.0731 val_acc=44.3% (best=44.5% @E19)
+[04:50:02]   trans_d8 E030: train_loss=0.9124 train_acc=56.0% | val_loss=1.0457 val_acc=48.7% (best=48.7% @E30)
+[04:51:13]   trans_d8 E040: train_loss=0.8995 train_acc=57.1% | val_loss=1.0041 val_acc=52.4% (best=52.4% @E40)
+[04:52:23]   trans_d8 E050: train_loss=0.8913 train_acc=57.9% | val_loss=0.9903 val_acc=53.9% (best=53.9% @E49)
+[04:53:33]   trans_d8 E060: train_loss=0.8834 train_acc=58.6% | val_loss=0.9822 val_acc=54.8% (best=54.8% @E60)
+[04:54:42]   trans_d8 E070: train_loss=0.8748 train_acc=59.2% | val_loss=0.9660 val_acc=55.7% (best=55.8% @E68)
+[04:55:51]   trans_d8 E080: train_loss=0.8688 train_acc=59.6% | val_loss=0.9452 val_acc=56.8% (best=56.8% @E80)
+[04:57:04]   trans_d8 E090: train_loss=0.8646 train_acc=60.0% | val_loss=0.9330 val_acc=57.6% (best=57.6% @E90)
+[04:58:13]   trans_d8 E100: train_loss=0.8615 train_acc=60.2% | val_loss=0.9322 val_acc=57.8% (best=57.8% @E100)
+[04:59:24]   trans_d8 E110: train_loss=0.8590 train_acc=60.3% | val_loss=0.9294 val_acc=57.8% (best=57.9% @E104)
+[05:00:34]   trans_d8 E120: train_loss=0.8580 train_acc=60.4% | val_loss=0.9271 val_acc=57.9% (best=58.0% @E113)
+[05:01:44]   trans_d8 E130: train_loss=0.8574 train_acc=60.4% | val_loss=0.9260 val_acc=58.1% (best=58.2% @E126)
+[05:02:55]   trans_d8 E140: train_loss=0.8570 train_acc=60.5% | val_loss=0.9238 val_acc=58.2% (best=58.4% @E137)
+[05:04:06]   trans_d8 E150: train_loss=0.8560 train_acc=60.6% | val_loss=0.9169 val_acc=58.7% (best=58.7% @E150)
+[05:05:17]   trans_d8 E160: train_loss=0.8556 train_acc=60.6% | val_loss=0.9160 val_acc=58.6% (best=58.7% @E150)
+[05:06:29]   trans_d8 E170: train_loss=0.8558 train_acc=60.5% | val_loss=0.9169 val_acc=58.5% (best=58.7% @E150)
+[05:07:46]   trans_d8 E180: train_loss=0.8557 train_acc=60.6% | val_loss=0.9188 val_acc=58.2% (best=58.7% @E150)
+[05:08:58]   trans_d8 E190: train_loss=0.8554 train_acc=60.6% | val_loss=0.9192 val_acc=58.1% (best=58.7% @E150)
+[05:08:58]   trans_d8 Early stopping at E190 (no improvement for 40 epochs)
+[05:09:00]   trans_d8 DONE: val=58.65% test=58.07% params=1,928 (best @E150)
+[05:09:00] 
+--- Transformer d_model=16 ---
+[05:09:00]   trans_d16: 5,392 params (d_model=16, dim_ff=64)
+[05:09:09]   trans_d16 E001: train_loss=1.0336 train_acc=43.9% | val_loss=1.1088 val_acc=36.3% (best=36.3% @E1)
+[05:10:25]   trans_d16 E010: train_loss=0.8700 train_acc=59.3% | val_loss=0.9726 val_acc=55.0% (best=55.0% @E10)
+[05:11:49]   trans_d16 E020: train_loss=0.8363 train_acc=62.1% | val_loss=0.8886 val_acc=61.0% (best=61.0% @E20)
+[05:13:13]   trans_d16 E030: train_loss=0.8195 train_acc=63.2% | val_loss=0.8891 val_acc=61.1% (best=61.4% @E26)
+[05:14:38]   trans_d16 E040: train_loss=0.8114 train_acc=63.6% | val_loss=0.8782 val_acc=61.6% (best=61.6% @E40)
+[05:16:01]   trans_d16 E050: train_loss=0.8063 train_acc=63.9% | val_loss=0.8706 val_acc=61.9% (best=61.9% @E50)
+[05:17:25]   trans_d16 E060: train_loss=0.8024 train_acc=64.0% | val_loss=0.8580 val_acc=62.7% (best=62.7% @E60)
+[05:18:50]   trans_d16 E070: train_loss=0.7989 train_acc=64.3% | val_loss=0.8535 val_acc=63.1% (best=63.1% @E70)
+[05:20:16]   trans_d16 E080: train_loss=0.7968 train_acc=64.4% | val_loss=0.8554 val_acc=62.9% (best=63.1% @E71)
+[05:21:41]   trans_d16 E090: train_loss=0.7944 train_acc=64.6% | val_loss=0.8535 val_acc=62.9% (best=63.1% @E71)
+[05:23:05]   trans_d16 E100: train_loss=0.7916 train_acc=64.7% | val_loss=0.8500 val_acc=62.9% (best=63.1% @E71)
+[05:24:31]   trans_d16 E110: train_loss=0.7891 train_acc=64.9% | val_loss=0.8522 val_acc=62.8% (best=63.2% @E106)
+[05:25:54]   trans_d16 E120: train_loss=0.7875 train_acc=64.9% | val_loss=0.8453 val_acc=63.2% (best=63.2% @E119)
+[05:27:19]   trans_d16 E130: train_loss=0.7865 train_acc=65.0% | val_loss=0.8468 val_acc=63.0% (best=63.3% @E121)
+[05:28:39]   trans_d16 E140: train_loss=0.7833 train_acc=65.2% | val_loss=0.8444 val_acc=63.2% (best=63.3% @E121)
+[05:30:00]   trans_d16 E150: train_loss=0.7824 train_acc=65.2% | val_loss=0.8436 val_acc=63.1% (best=63.3% @E143)
+[05:31:20]   trans_d16 E160: train_loss=0.7806 train_acc=65.3% | val_loss=0.8446 val_acc=63.0% (best=63.3% @E143)
+[05:32:41]   trans_d16 E170: train_loss=0.7787 train_acc=65.5% | val_loss=0.8396 val_acc=63.3% (best=63.3% @E143)
+[05:34:02]   trans_d16 E180: train_loss=0.7773 train_acc=65.6% | val_loss=0.8408 val_acc=63.4% (best=63.4% @E180)
+[05:35:21]   trans_d16 E190: train_loss=0.7772 train_acc=65.6% | val_loss=0.8426 val_acc=63.1% (best=63.5% @E186)
+[05:36:39]   trans_d16 E200: train_loss=0.7761 train_acc=65.7% | val_loss=0.8380 val_acc=63.5% (best=63.5% @E186)
+[05:36:41]   trans_d16 DONE: val=63.51% test=62.95% params=5,392 (best @E186)
+[05:36:41] 
+--- Transformer d_model=32 ---
+[05:36:41]   trans_d32: 16,928 params (d_model=32, dim_ff=128)
+[05:36:52]   trans_d32 E001: train_loss=1.0288 train_acc=44.3% | val_loss=1.1313 val_acc=36.2% (best=36.2% @E1)
+[05:38:24]   trans_d32 E010: train_loss=0.8293 train_acc=62.3% | val_loss=0.9257 val_acc=58.8% (best=58.8% @E10)
+[05:40:10]   trans_d32 E020: train_loss=0.7961 train_acc=64.5% | val_loss=0.8691 val_acc=62.3% (best=62.3% @E20)
+[05:41:51]   trans_d32 E030: train_loss=0.7753 train_acc=65.7% | val_loss=0.8607 val_acc=62.8% (best=63.2% @E27)
+[05:43:39]   trans_d32 E040: train_loss=0.7624 train_acc=66.3% | val_loss=0.8463 val_acc=63.5% (best=63.5% @E40)
+[05:45:22]   trans_d32 E050: train_loss=0.7518 train_acc=66.9% | val_loss=0.8325 val_acc=64.1% (best=64.1% @E49)
+[05:47:05]   trans_d32 E060: train_loss=0.7459 train_acc=67.1% | val_loss=0.8271 val_acc=64.4% (best=64.5% @E58)
+[05:48:45]   trans_d32 E070: train_loss=0.7394 train_acc=67.5% | val_loss=0.8251 val_acc=64.7% (best=65.1% @E69)
+[05:50:31]   trans_d32 E080: train_loss=0.7349 train_acc=67.7% | val_loss=0.8228 val_acc=65.0% (best=65.1% @E69)
+[05:52:12]   trans_d32 E090: train_loss=0.7315 train_acc=67.9% | val_loss=0.8177 val_acc=65.0% (best=65.4% @E84)
+[05:53:51]   trans_d32 E100: train_loss=0.7269 train_acc=68.3% | val_loss=0.8206 val_acc=65.1% (best=65.4% @E84)
+[05:55:36]   trans_d32 E110: train_loss=0.7254 train_acc=68.4% | val_loss=0.8199 val_acc=64.9% (best=65.4% @E84)
+[05:57:19]   trans_d32 E120: train_loss=0.7242 train_acc=68.3% | val_loss=0.8192 val_acc=64.9% (best=65.4% @E84)
+[05:58:02]   trans_d32 Early stopping at E124 (no improvement for 40 epochs)
+[05:58:05]   trans_d32 DONE: val=65.45% test=64.05% params=16,928 (best @E84)
+[05:58:05] 
+
+========== FINAL SUMMARY ==========
+[05:58:05]           Model   Params      Val     Test  BestE
+[05:58:05] --------------------------------------------------
+[05:58:05]          rnn_h8      408   38.9%   40.6%     48
+[05:58:05]         rnn_h16      944   53.7%   52.4%     92
+[05:58:05]         rnn_h32    2,400   54.3%   53.3%     63
+[05:58:05]        trans_d8    1,928   58.7%   58.1%    150
+[05:58:05]       trans_d16    5,392   63.5%   62.9%    186
+[05:58:05]       trans_d32   16,928   65.5%   64.0%     84
+[05:58:05] ==================================================
+[05:58:05] Checkpoints: writeup/checkpoints/
+[05:58:05] CSVs:        writeup/training_curves/
+[05:58:05] Next: python3 writeup/prune_and_benchmark.py

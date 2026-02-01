@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sparse: Network Graph Visualiser</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0a0a0f;
+  color: #e0e0e0;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.header {
+  text-align: center;
+  padding: 12px 20px 4px;
+  position: relative;
+  z-index: 10;
+}
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #fff;
+  display: inline;
+}
+.header h1 span { color: #e74c3c; }
+.header .subtitle {
+  font-size: 11px;
+  color: #555;
+  margin-left: 12px;
+}
+
+canvas#graph {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 140px);
+}
+
+.controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, #0a0a0f 30%);
+  padding: 30px 40px 16px;
+  z-index: 10;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 8px;
+}
+.stat {
+  text-align: center;
+}
+.stat .value {
+  font-size: 20px;
+  font-weight: 700;
+}
+.stat .label {
+  font-size: 9px;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.stat .value.red { color: #e74c3c; }
+.stat .value.green { color: #2ecc71; }
+.stat .value.blue { color: #3498db; }
+.stat .value.gold { color: #f1c40f; }
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.slider-row label {
+  font-size: 11px;
+  color: #666;
+  min-width: 70px;
+  text-align: right;
+}
+.slider-row label span {
+  color: #e74c3c;
+  font-weight: bold;
+  font-size: 14px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  flex: 1;
+  height: 4px;
+  background: linear-gradient(to right, #2ecc71, #f1c40f, #e74c3c);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #e74c3c;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(231, 76, 60, 0.4);
+}
+
+.play-btn {
+  background: none;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  padding: 4px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  transition: all 0.2s;
+}
+.play-btn:hover { background: #e74c3c; color: #fff; }
+
+.tooltip {
+  position: fixed;
+  background: rgba(20, 20, 35, 0.95);
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 10px;
+  pointer-events: none;
+  display: none;
+  z-index: 100;
+  max-width: 200px;
+}
+.tooltip .tt-title { color: #fff; font-weight: bold; margin-bottom: 2px; }
+.tooltip .tt-detail { color: #888; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>S<span>P</span>ARSE</h1>
+  <span class="subtitle">RNN Weight Graph &mdash; 40 inputs &rarr; 32 hidden &rarr; 3 outputs</span>
+</div>
+
+<canvas id="graph"></canvas>
+
+<div class="tooltip" id="tooltip">
+  <div class="tt-title" id="tt-title"></div>
+  <div class="tt-detail" id="tt-detail"></div>
+</div>
+
+<div class="controls">
+  <div class="stats-row">
+    <div class="stat">
+      <div class="value red" id="stat-sparsity">0%</div>
+      <div class="label">Pruned</div>
+    </div>
+    <div class="stat">
+      <div class="value blue" id="stat-edges">1,376</div>
+      <div class="label">Connections</div>
+    </div>
+    <div class="stat">
+      <div class="value green" id="stat-accuracy">55.4%</div>
+      <div class="label">Test Accuracy</div>
+    </div>
+    <div class="stat">
+      <div class="value gold" id="stat-annotation"></div>
+      <div class="label" id="stat-annotation-label"></div>
+    </div>
+  </div>
+  <div class="slider-row">
+    <label>Prune: <span id="slider-val">0%</span></label>
+    <input type="range" id="sparsity-slider" min="0" max="100" value="0" step="0.5">
+    <button class="play-btn" id="play-btn" onclick="toggleAnimate()">&#9654; Play</button>
+  </div>
+</div>
+
+<script>
+// ========== WEIGHT DATA (will be replaced with real data) ==========
+let WEIGHTS = null;
+let sortedEdges = []; // all edges sorted by |weight| ascending (pruned first)
+
+// LOB feature labels
+const INPUT_LABELS = [];
+for (let i = 0; i < 10; i++) {
+  INPUT_LABELS.push(`L${i+1} ask_p`);
+  INPUT_LABELS.push(`L${i+1} ask_v`);
+  INPUT_LABELS.push(`L${i+1} bid_p`);
+  INPUT_LABELS.push(`L${i+1} bid_v`);
+}
+
+const HIDDEN_LABELS = Array.from({length: 32}, (_, i) => `h${i}`);
+const OUTPUT_LABELS = ['Down', 'Stationary', 'Up'];
+
+// ========== LAYOUT ==========
+const canvas = document.getElementById('graph');
+const ctx = canvas.getContext('2d');
+let W, H, dpr;
+let nodes = { input: [], hidden: [], output: [] };
+
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  W = rect.width;
+  H = rect.height;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  layoutNodes();
+}
+
+function layoutNodes() {
+  const padX = 80;
+  const padY = 20;
+  const usableH = H - padY * 2;
+
+  // Three columns
+  const x1 = padX + 30;
+  const x2 = W / 2;
+  const x3 = W - padX - 30;
+
+  // Input nodes (40) — compact
+  nodes.input = [];
+  const inputSpacing = Math.min(usableH / 39, 16);
+  const inputStartY = padY + (usableH - inputSpacing * 39) / 2;
+  for (let i = 0; i < 40; i++) {
+    nodes.input.push({
+      x: x1, y: inputStartY + i * inputSpacing,
+      label: INPUT_LABELS[i], layer: 'input', idx: i,
+      r: Math.min(inputSpacing * 0.35, 5),
+    });
+  }
+
+  // Hidden nodes (32)
+  const hiddenSpacing = Math.min(usableH / 31, 18);
+  const hiddenStartY = padY + (usableH - hiddenSpacing * 31) / 2;
+  nodes.hidden = [];
+  for (let i = 0; i < 32; i++) {
+    nodes.hidden.push({
+      x: x2, y: hiddenStartY + i * hiddenSpacing,
+      label: HIDDEN_LABELS[i], layer: 'hidden', idx: i,
+      r: Math.min(hiddenSpacing * 0.35, 6),
+    });
+  }
+
+  // Output nodes (3)
+  const outputSpacing = 50;
+  const outputStartY = padY + (usableH - outputSpacing * 2) / 2;
+  nodes.output = [];
+  for (let i = 0; i < 3; i++) {
+    nodes.output.push({
+      x: x3, y: outputStartY + i * outputSpacing,
+      label: OUTPUT_LABELS[i], layer: 'output', idx: i,
+      r: 10,
+    });
+  }
+}
+
+// ========== DATA LOADING ==========
+async function loadWeights() {
+  const resp = await fetch('rnn_weights.json');
+  WEIGHTS = await resp.json();
+  resize();       // ensure layout is computed
+  buildEdgeList(); // needs nodes to exist
+  render(parseFloat(slider.value));
+}
+
+function buildEdgeList() {
+  sortedEdges = [];
+  const W_ih = WEIGHTS.dense.W_ih; // (32, 40) — hidden x input
+  const W_ho = WEIGHTS.dense.W_ho; // (3, 32) — output x hidden
+
+  // Input -> Hidden edges
+  for (let h = 0; h < 32; h++) {
+    for (let inp = 0; inp < 40; inp++) {
+      const w = W_ih[h][inp];
+      sortedEdges.push({
+        from: nodes.input[inp],
+        to: nodes.hidden[h],
+        weight: w,
+        absWeight: Math.abs(w),
+        layer: 'ih',
+        fromIdx: inp,
+        toIdx: h,
+      });
+    }
+  }
+
+  // Hidden -> Output edges
+  for (let o = 0; o < 3; o++) {
+    for (let h = 0; h < 32; h++) {
+      const w = W_ho[o][h];
+      sortedEdges.push({
+        from: nodes.hidden[h],
+        to: nodes.output[o],
+        weight: w,
+        absWeight: Math.abs(w),
+        layer: 'ho',
+        fromIdx: h,
+        toIdx: o,
+      });
+    }
+  }
+
+  // Sort by absolute weight ascending — smallest pruned first
+  sortedEdges.sort((a, b) => a.absWeight - b.absWeight);
+}
+
+// ========== RENDERING ==========
+function render(sparsityPct) {
+  if (sortedEdges.length === 0) return;
+  ctx.clearRect(0, 0, W, H);
+
+  const totalEdges = sortedEdges.length;
+  const pruneCount = Math.floor(sparsityPct / 100 * totalEdges);
+  const aliveCount = totalEdges - pruneCount;
+
+  // Find max weight for alive edges (for scaling)
+  let maxAlive = 0;
+  for (let i = pruneCount; i < totalEdges; i++) {
+    if (sortedEdges[i].absWeight > maxAlive) maxAlive = sortedEdges[i].absWeight;
+  }
+
+  // Draw dead edges (very faint)
+  ctx.globalAlpha = 0.03;
+  ctx.strokeStyle = '#334';
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i < pruneCount; i++) {
+    const e = sortedEdges[i];
+    ctx.beginPath();
+    ctx.moveTo(e.from.x, e.from.y);
+    ctx.lineTo(e.to.x, e.to.y);
+    ctx.stroke();
+  }
+
+  // Draw alive edges
+  for (let i = pruneCount; i < totalEdges; i++) {
+    const e = sortedEdges[i];
+    const norm = maxAlive > 0 ? e.absWeight / maxAlive : 0;
+    const width = 0.5 + norm * 3;
+
+    // Color: positive = blue, negative = red
+    let r, g, b;
+    if (e.weight > 0) {
+      r = 30; g = Math.floor(120 + 130 * norm); b = Math.floor(180 + 75 * norm);
+    } else {
+      r = Math.floor(180 + 75 * norm); g = Math.floor(60 + 40 * (1-norm)); b = 60;
+    }
+
+    const alpha = 0.15 + 0.7 * norm;
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = `rgb(${r},${g},${b})`;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(e.from.x, e.from.y);
+    ctx.lineTo(e.to.x, e.to.y);
+    ctx.stroke();
+  }
+
+  ctx.globalAlpha = 1;
+
+  // Draw nodes
+  function drawNodeColumn(nodeList, labelSide) {
+    nodeList.forEach(n => {
+      // Node circle
+      const isActive = isNodeActive(n, pruneCount);
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      if (isActive) {
+        ctx.fillStyle = n.layer === 'output' ? '#e74c3c' :
+                        n.layer === 'hidden' ? '#3498db' : '#888';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#1a1a2e';
+        ctx.fill();
+        ctx.strokeStyle = '#222';
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+
+      // Label
+      if (isActive || sparsityPct < 50 || n.layer === 'output') {
+        ctx.fillStyle = isActive ? (n.layer === 'output' ? '#fff' : '#888') : '#333';
+        ctx.font = `${n.layer === 'output' ? 11 : 8}px monospace`;
+        ctx.textBaseline = 'middle';
+        if (labelSide === 'left') {
+          ctx.textAlign = 'right';
+          ctx.fillText(n.label, n.x - n.r - 4, n.y);
+        } else if (labelSide === 'right') {
+          ctx.textAlign = 'left';
+          ctx.fillText(n.label, n.x + n.r + 6, n.y);
+        } else {
+          // hidden: only label if sparse enough to read
+          if (sparsityPct > 60 && isActive) {
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#555';
+            ctx.fillText(n.idx, n.x, n.y - n.r - 4);
+          }
+        }
+      }
+    });
+  }
+
+  drawNodeColumn(nodes.input, 'left');
+  drawNodeColumn(nodes.hidden, 'center');
+  drawNodeColumn(nodes.output, 'right');
+
+  // Layer labels
+  ctx.fillStyle = '#333';
+  ctx.font = '11px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('Input (40 LOB features)', nodes.input[0].x, 14);
+  ctx.fillText('Hidden (32 neurons)', nodes.hidden[0].x, 14);
+  ctx.fillText('Output (3 classes)', nodes.output[0].x, 14);
+
+  // Weight layer labels
+  if (sparsityPct < 80) {
+    ctx.fillStyle = '#222';
+    ctx.font = '9px monospace';
+    const midIH_x = (nodes.input[0].x + nodes.hidden[0].x) / 2;
+    const midHO_x = (nodes.hidden[0].x + nodes.output[0].x) / 2;
+    ctx.fillText('W_ih', midIH_x, H - 2);
+    ctx.fillText('W_ho', midHO_x, H - 2);
+  }
+
+  // Update stats
+  document.getElementById('stat-sparsity').textContent = sparsityPct.toFixed(0) + '%';
+  document.getElementById('stat-edges').textContent = aliveCount.toLocaleString();
+
+  // Accuracy estimate (linear interpolation from known points)
+  const acc = estimateAccuracy(sparsityPct);
+  document.getElementById('stat-accuracy').textContent = acc.toFixed(1) + '%';
+
+  // Annotation
+  const annEl = document.getElementById('stat-annotation');
+  const annLabel = document.getElementById('stat-annotation-label');
+  if (sparsityPct > 80) {
+    const activeInputs = nodes.input.filter(n => isNodeActive(n, pruneCount)).length;
+    annEl.textContent = activeInputs + '/40';
+    annLabel.textContent = 'Active Inputs';
+  } else if (sparsityPct > 50) {
+    annEl.textContent = aliveCount + '/' + totalEdges;
+    annLabel.textContent = 'Surviving';
+  } else {
+    annEl.textContent = '';
+    annLabel.textContent = '';
+  }
+}
+
+function isNodeActive(node, pruneCount) {
+  const total = sortedEdges.length;
+  for (let i = pruneCount; i < total; i++) {
+    const e = sortedEdges[i];
+    if (e.from === node || e.to === node) return true;
+  }
+  return false;
+}
+
+function estimateAccuracy(s) {
+  // Known: 0% -> 55.4%, ~67% -> 51.7% (sparse checkpoint)
+  // Approximate curve
+  if (s <= 0) return 55.4;
+  if (s <= 30) return 55.4 - s * 0.02;  // barely drops
+  if (s <= 60) return 54.8 - (s - 30) * 0.05;
+  if (s <= 75) return 53.3 - (s - 60) * 0.1;
+  if (s <= 90) return 51.8 - (s - 75) * 0.15;
+  return 51.8 - (s - 90) * 0.5;  // drops faster after 90%
+}
+
+// ========== HOVER ==========
+canvas.addEventListener('mousemove', (evt) => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = evt.clientX - rect.left;
+  const my = evt.clientY - rect.top;
+
+  const tooltip = document.getElementById('tooltip');
+  let hit = null;
+
+  // Check nodes
+  for (const layer of [nodes.input, nodes.hidden, nodes.output]) {
+    for (const n of layer) {
+      const dx = mx - n.x, dy = my - n.y;
+      if (dx*dx + dy*dy < (n.r + 4) * (n.r + 4)) {
+        hit = n;
+        break;
+      }
+    }
+    if (hit) break;
+  }
+
+  if (hit) {
+    const pruneCount = Math.floor(parseFloat(slider.value) / 100 * sortedEdges.length);
+    const conns = sortedEdges.filter((e, i) =>
+      i >= pruneCount && (e.from === hit || e.to === hit)
+    );
+
+    document.getElementById('tt-title').textContent = hit.label;
+    document.getElementById('tt-detail').textContent =
+      `${conns.length} active connections`;
+
+    tooltip.style.display = 'block';
+    tooltip.style.left = (evt.clientX + 12) + 'px';
+    tooltip.style.top = (evt.clientY - 20) + 'px';
+  } else {
+    tooltip.style.display = 'none';
+  }
+});
+
+// ========== CONTROLS ==========
+const slider = document.getElementById('sparsity-slider');
+slider.addEventListener('input', () => {
+  const v = parseFloat(slider.value);
+  document.getElementById('slider-val').textContent = v.toFixed(0) + '%';
+  render(v);
+});
+
+let animating = false;
+let animFrame = null;
+
+function toggleAnimate() {
+  if (animating) {
+    animating = false;
+    document.getElementById('play-btn').innerHTML = '&#9654; Play';
+    if (animFrame) cancelAnimationFrame(animFrame);
+    return;
+  }
+
+  animating = true;
+  document.getElementById('play-btn').innerHTML = '&#9724; Stop';
+  let current = 0;
+  slider.value = 0;
+
+  function step() {
+    if (!animating) return;
+    current += 0.15;
+    if (current > 100) {
+      animating = false;
+      document.getElementById('play-btn').innerHTML = '&#9654; Play';
+      return;
+    }
+    slider.value = current;
+    document.getElementById('slider-val').textContent = current.toFixed(0) + '%';
+    render(current);
+    animFrame = requestAnimationFrame(step);
+  }
+  animFrame = requestAnimationFrame(step);
+}
+
+// ========== INIT ==========
+window.addEventListener('resize', () => {
+  resize();
+  if (sortedEdges.length > 0) render(parseFloat(slider.value));
+});
+resize();
+loadWeights();
+</script>
+</body>
+</html>

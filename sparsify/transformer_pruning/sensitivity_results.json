@@ -1,0 +1,50 @@
+{
+  "input_proj": {
+    "full_name": "input_proj.weight",
+    "n_weights": 1280,
+    "avg_sensitivity": 0.0034765305928885935,
+    "max_sensitivity": 0.07222425937652588,
+    "median_sensitivity": 0.0008714497089385986,
+    "p90_sensitivity": 0.009604984521865851
+  },
+  "attn_qkv": {
+    "full_name": "transformer.layers.0.self_attn.in_proj_weight",
+    "n_weights": 3072,
+    "avg_sensitivity": 0.0005850323553507527,
+    "max_sensitivity": 0.03526937961578369,
+    "median_sensitivity": 6.753206253051758e-05,
+    "p90_sensitivity": 0.0012974858283996582
+  },
+  "attn_out": {
+    "full_name": "transformer.layers.0.self_attn.out_proj.weight",
+    "n_weights": 1024,
+    "avg_sensitivity": 0.0014534301008097827,
+    "max_sensitivity": 0.05531889200210571,
+    "median_sensitivity": 0.00035625696182250977,
+    "p90_sensitivity": 0.0034853339195251485
+  },
+  "ffn_up": {
+    "full_name": "transformer.layers.0.linear1.weight",
+    "n_weights": 4096,
+    "avg_sensitivity": 0.0008641487511340529,
+    "max_sensitivity": 0.03156322240829468,
+    "median_sensitivity": 0.0002529323101043701,
+    "p90_sensitivity": 0.002349215745925903
+  },
+  "ffn_down": {
+    "full_name": "transformer.layers.0.linear2.weight",
+    "n_weights": 4096,
+    "avg_sensitivity": 0.00024452837533317506,
+    "max_sensitivity": 0.02188211679458618,
+    "median_sensitivity": 2.2411346435546875e-05,
+    "p90_sensitivity": 0.00036640167236328135
+  },
+  "output": {
+    "full_name": "output.weight",
+    "n_weights": 96,
+    "avg_sensitivity": 0.0022898726165294647,
+    "max_sensitivity": 0.049551427364349365,
+    "median_sensitivity": 2.0265579223632812e-06,
+    "p90_sensitivity": 0.009376811981201185
+  }
+}
